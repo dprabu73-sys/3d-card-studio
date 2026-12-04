@@ -1,0 +1,16 @@
+{
+  "name": "3D Celebration Card & Video Studio",
+  "short_name": "3D Card Studio",
+  "description": "Create dynamic interactive 3D birthday, anniversary & festival cards, publish shareable WhatsApp Status links with live likes, download offline HTML, and export 9:16 videos.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070d1c",
+  "theme_color": "#070d1c",
+  "icons": [
+    {
+      "src": "assets/studio-icon.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg"
+    }
+  ]
+}

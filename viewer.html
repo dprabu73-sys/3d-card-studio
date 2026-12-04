@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Interactive 3D Celebration Card ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/viewer.css" />
+</head>
+<body>
+  <canvas id="stage-canvas" aria-label="Interactive 3D Celebration Card"></canvas>
+  <div class="cinema-vignette" aria-hidden="true"></div>
+
+  <!-- ACT 0: 3D FOLDING CARD COVER -->
+  <section id="card-cover-overlay" class="cover-overlay" aria-label="3D Keepsake Card Cover">
+    <div class="cover-ambient-title">
+      <span class="sparkle-dot">✦</span>
+      <span id="cover-top-banner">A Royal 3D Keepsake Card</span>
+      <span class="sparkle-dot">✦</span>
+    </div>
+
+    <div class="card-3d-scene" id="card-3d-scene">
+      <div class="birthday-card-3d" id="birthday-card-3d">
+        <div class="card-inside-right">
+          <div class="inside-ornament-border">
+            <div class="inside-crown" id="inside-emoji">👑</div>
+            <p class="inside-script" id="inside-greeting">Happy Birthday</p>
+            <h2 class="inside-name" id="inside-name">Special Star</h2>
+            <p class="inside-dedication" id="cover-inside-wish"></p>
+            <div class="inside-divider"></div>
+            <p class="inside-sign" id="cover-inside-sign"></p>
+          </div>
+        </div>
+
+        <div class="card-cover-leaf" id="card-cover-leaf">
+          <div class="card-face card-front">
+            <div class="foil-sheen" id="foil-sheen"></div>
+            <div class="card-gold-frame">
+              <div class="corner-flourish tl"></div>
+              <div class="corner-flourish tr"></div>
+              <div class="corner-flourish bl"></div>
+              <div class="corner-flourish br"></div>
+
+              <div class="cover-top-emblem">
+                <svg class="crown-svg" id="cover-crown-svg" viewBox="0 0 80 46" fill="none" aria-hidden="true">
+                  <path d="M8 38L4 14L22 24L40 6L58 24L76 14L72 38H8Z" fill="var(--gold)" stroke="var(--gold-bright)" stroke-width="1.5" stroke-linejoin="round"/>
+                  <rect x="10" y="39" width="60" height="5" rx="2.5" fill="var(--gold)"/>
+                  <circle cx="4" cy="12" r="3" fill="var(--gold-bright)"/>
+                  <circle cx="40" cy="4.5" r="3.8" fill="var(--gold-bright)"/>
+                  <circle cx="76" cy="12" r="3" fill="var(--gold-bright)"/>
+                </svg>
+                <div class="cover-eyebrow" id="cover-eyebrow">CELEBRATING A SPECIAL DAY</div>
+              </div>
+
+              <div class="cover-portrait-ring">
+                <img id="cover-hero-img" alt="Celebration Portrait" />
+                <div class="marquee-two-seal" id="cover-hero-badge">2</div>
+              </div>
+
+              <div class="cover-typography">
+                <div class="cover-script" id="cover-greeting">Happy 2nd Birthday</div>
+                <h1 class="cover-title" id="cover-name">Nithik Prabu</h1>
+                <p class="cover-sub" id="cover-subtitle">Enchanted Celebration</p>
+              </div>
+
+              <button class="wax-seal-btn" id="btn-open-movie" type="button">
+                <span class="seal-glow"></span>
+                <span>✨</span>
+                <span>Open 3D Card &amp; Play Movie</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-face card-inner-left">
+            <div class="inner-left-frame">
+              <div class="inner-star-pattern">✦ ✧ ★ ✧ ✦</div>
+              <p class="inner-quote" id="cover-left-quote"></p>
+              <div class="inner-mini-badge" id="cover-date-badge">DEC 2026</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-spine"></div>
+        <div class="card-pages-edge"></div>
+      </div>
+    </div>
+
+    <div class="cover-secondary-actions">
+      <button class="glass-pill like-pill" id="btn-cover-like" type="button">
+        <span class="heart-ico">🤍</span>
+        <span class="like-text">Like &amp; Bless</span>
+        <span class="count-chip" data-like-count>0</span>
+      </button>
+      <button class="glass-pill" id="btn-open-explore" type="button"><span>🧭</span> Explore 3D</button>
+      <button class="glass-pill" id="btn-cover-guestbook" type="button"><span>💌</span> Wishes <span class="count-chip" data-wish-count>0</span></button>
+      <button class="glass-pill hidden" id="btn-cover-videos" type="button"><span>🎬</span> Videos</button>
+    </div>
+
+    <div class="cover-tip" id="cover-live-tip">
+      <span class="live-views-pill">👀 <strong data-view-count>0</strong> views</span>
+      <span>• Tilt card to admire foil • Tap ❤️ to send blessings!</span>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CINEMA HUD -->
+  <div id="hud" class="hud hidden">
+    <header class="hud-top">
+      <div class="brand-badge">
+        <div class="brand-crown" id="hud-theme-emoji">👑</div>
+        <div>
+          <div class="brand-name"><span id="hud-recipient-name">Nithik Prabu</span> <span class="age-pill" id="hud-greeting-pill">Celebration</span></div>
+          <div class="brand-chapter" id="hud-chapter-label">Chapter 1</div>
+        </div>
+      </div>
+
+      <nav class="hud-toolbar">
+        <button class="tool-btn hud-like-btn" id="btn-hud-like" title="Tap to Like & Bless!" type="button">
+          <span class="heart-ico">🤍</span>
+          <span class="always-num" data-like-count>0</span>
+        </button>
+        <button class="tool-btn" id="btn-guestbook" title="Live Likes, Views & Wishes Wall" type="button">
+          <span>💌</span><span class="label">Wishes</span><span class="mini-badge" data-wish-count>0</span>
+        </button>
+        <button class="tool-btn" id="btn-music" title="Toggle Music" type="button">
+          <span class="icon">🎵</span><span class="label">Music</span>
+        </button>
+        <button class="tool-btn" id="btn-fireworks" title="Launch 3D Fireworks" type="button">
+          <span>🎇</span><span class="label">Fireworks</span>
+        </button>
+        <button class="tool-btn hidden" id="btn-videos" title="Watch Video Clips" type="button">
+          <span>🎬</span><span class="label">Videos</span>
+        </button>
+        <button class="tool-btn record-btn" id="btn-record" title="Record Video" type="button">
+          <span class="rec-dot"></span><span class="label" id="record-label">Record</span>
+        </button>
+        <button class="tool-btn" id="btn-close-card" title="Back to 3D Cover" type="button"><span>📖</span></button>
+      </nav>
+    </header>
+
+    <div id="recording-banner" class="recording-banner hidden" role="status">
+      <span class="rec-pulse"></span>
+      <span>Recording Video (<span id="rec-timer">0:00</span>)</span>
+      <button id="btn-stop-record-inline" type="button">Stop &amp; Save</button>
+    </div>
+
+    <aside id="wish-plaque" class="wish-plaque hidden" aria-live="polite">
+      <button class="plaque-close" id="btn-close-plaque" type="button" aria-label="Close">✕</button>
+      <div class="plaque-badge" id="plaque-badge">✨ WISH MADE ✨</div>
+      <h2 class="plaque-title" id="plaque-title">Dear Friend,</h2>
+      <p class="plaque-body" id="plaque-body"></p>
+      <div class="plaque-sign" id="plaque-sign"></div>
+      <div class="plaque-live-row" id="plaque-live-row">
+        <span>❤️ <strong data-like-count>0</strong> Likes</span><span>•</span>
+        <span>👀 <strong data-view-count>0</strong> Views</span><span>•</span>
+        <span>💌 <strong data-wish-count>0</strong> Wishes</span>
+      </div>
+      <div class="plaque-actions">
+        <button class="gold-mini-btn" id="btn-plaque-like" type="button">❤️ Send Like</button>
+        <button class="glass-mini-btn" id="btn-plaque-fireworks" type="button">🎇 Fireworks</button>
+        <button class="glass-mini-btn" id="btn-plaque-relight" type="button">🔥 Relight</button>
+      </div>
+    </aside>
+
+    <div class="cinema-caption-wrap" id="cinema-caption-wrap">
+      <div id="cake-controls" class="cake-controls hidden">
+        <button class="blow-candle-btn" id="btn-blow-candle" type="button">
+          <span>🌬️</span> <span id="blow-btn-label">Blow Out the Candle &amp; Make a Wish!</span>
+        </button>
+        <button class="mic-blow-btn" id="btn-mic-blow" type="button"><span>🎤</span> Blow via Mic</button>
+        <button class="relight-btn hidden" id="btn-relight-candle" type="button"><span>🔥</span> Relight Candle</button>
+      </div>
+      <div class="action-hint" id="action-hint"></div>
+      <div class="story-caption" id="story-caption">
+        <div class="caption-kicker" id="caption-kicker">CHAPTER I</div>
+        <h2 class="caption-title" id="caption-title">Celebration</h2>
+        <p class="caption-text" id="caption-text"></p>
+      </div>
+    </div>
+
+    <footer class="cinema-bar">
+      <button class="play-toggle-btn" id="btn-play-pause" type="button"><span id="play-icon">⏸</span></button>
+      <div class="timeline-track-area">
+        <div class="chapter-pills" id="chapter-pills">
+          <button class="ch-pill active" data-chapter="0" type="button"><span class="ch-num">1</span> <span class="ch-lbl">Stage</span></button>
+          <button class="ch-pill" data-chapter="1" type="button"><span class="ch-num">2</span> <span class="ch-lbl">Memories</span></button>
+          <button class="ch-pill" data-chapter="2" type="button"><span class="ch-num">3</span> <span class="ch-lbl">Family</span></button>
+          <button class="ch-pill" data-chapter="3" type="button"><span class="ch-num">4</span> <span class="ch-lbl">Highlights</span></button>
+          <button class="ch-pill" data-chapter="4" type="button"><span class="ch-num">5</span> <span class="ch-lbl">Wish 🎂</span></button>
+        </div>
+        <div class="scrubber-row">
+          <span class="time-code" id="time-current">0:00</span>
+          <input type="range" id="timeline-scrubber" min="0" max="1000" value="0" aria-label="Timeline scrubber" />
+          <span class="time-code" id="time-total">1:15</span>
+        </div>
+      </div>
+      <button class="reset-view-btn" id="btn-reset-camera" type="button" title="Recenter Camera">🎯</button>
+    </footer>
+  </div>
+
+  <!-- PHOTO LIGHTBOX -->
+  <div id="photo-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card photo-modal-card">
+      <button class="modal-close" id="btn-close-photo" type="button">✕</button>
+      <div class="photo-modal-frame"><img id="modal-photo-img" alt="Memory" /></div>
+      <div class="photo-modal-info">
+        <div class="modal-kicker" id="modal-photo-chapter">MEMORY GALLERY</div>
+        <h3 id="modal-photo-title">Memory</h3>
+        <p id="modal-photo-caption"></p>
+        <div class="modal-nav-row">
+          <button class="glass-mini-btn" id="btn-prev-photo" type="button">← Previous</button>
+          <span class="photo-counter" id="photo-counter">1 / 1</span>
+          <button class="glass-mini-btn" id="btn-next-photo" type="button">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO CINEMA MODAL -->
+  <div id="video-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card video-modal-card">
+      <button class="modal-close" id="btn-close-video" type="button">✕</button>
+      <div class="modal-kicker">✦ LIVE VIDEO MEMORIES ✦</div>
+      <h3 id="video-modal-heading">Special Video Moments</h3>
+      <div class="video-grid" id="video-grid"></div>
+    </div>
+  </div>
+
+  <!-- LIVE LIKES & WISHES WALL MODAL -->
+  <div id="guestbook-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card guestbook-modal-card">
+      <button class="modal-close" id="btn-close-guestbook" type="button">✕</button>
+      <div class="modal-kicker">✦ LIVE CELEBRATION LOVE ✦</div>
+      <h3 id="guestbook-heading">Likes &amp; Wishes Wall</h3>
+      <div class="live-stats-grid">
+        <div class="stat-tile stat-likes"><div class="stat-num" data-like-count>0</div><div class="stat-label">❤️ Likes</div></div>
+        <div class="stat-tile"><div class="stat-num" data-view-count>0</div><div class="stat-label">👀 Views</div></div>
+        <div class="stat-tile"><div class="stat-num" data-wish-count>0</div><div class="stat-label">💌 Wishes</div></div>
+      </div>
+      <div class="guestbook-like-bar">
+        <button class="blow-candle-btn compact-like-cta" id="btn-modal-like" type="button">
+          <span class="heart-ico">🤍</span><span class="like-text">Tap to Like &amp; Bless!</span>
+        </button>
+        <button class="glass-mini-btn" id="btn-refresh-stats" type="button">🔄 Refresh</button>
+      </div>
+      <form id="guestbook-form" class="guestbook-form">
+        <div class="gb-form-title">✍️ Leave a Blessing</div>
+        <input type="text" id="gb-name" maxlength="42" placeholder="Your Name" required />
+        <textarea id="gb-message" rows="2" maxlength="240" placeholder="Write a sweet wish..." required></textarea>
+        <button type="submit" class="gold-mini-btn" id="btn-gb-submit">Send Wish &amp; ❤️ Like</button>
+      </form>
+      <div class="gb-wall-header">Recent Wishes</div>
+      <div id="guestbook-list" class="guestbook-list">
+        <div class="gb-empty">Be the first to send a blessing! ✨</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="engine/three.min.js"></script>
+  <script src="engine/themes.js"></script>
+  <script src="engine/audio.js"></script>
+  <script src="engine/scene3d.js"></script>
+  <script src="engine/viewer.js"></script>
+</body>
+</html>
