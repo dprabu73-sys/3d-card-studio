@@ -1,4 +1,4 @@
-const CACHE = 'card-studio-v1';
+const CACHE = 'card-studio-v2';
 const ASSETS = [
   './',
   './index.html',

@@ -168,6 +168,9 @@
     let currentPhotoIdx = 0;
     let isScrubbing = false;
     let activeChapterInfo = { index: 0, title: '', text: '', kicker: '', hint: '' };
+    let micStream = null, micCtx = null, micRaf = null, blowFrames = 0;
+    let isRecording = false, isAutoExporting = false, autoCandleBlown = false;
+    let mediaRecorder = null, recChunks = [], recRaf = null, recStart = 0, recTimerInt = null;
 
     function getAllClickablePhotos() {
       const list = [];
@@ -309,7 +312,7 @@
         wishPlaque.classList.add('hidden');
         cinemaCaptionWrap.classList.remove('tucked');
         stopMicBlow();
-      } else if (!config.features.showCake && world.isCardOpen) {
+      } else if (!config.features.showCake && typeof world !== 'undefined' && world && world.isCardOpen) {
         wishPlaque.classList.remove('hidden');
       }
     }
@@ -442,7 +445,6 @@
     btnPlaqueLike.addEventListener('click', (e) => handleLikeToggle(e, true));
     btnClosePlaque.addEventListener('click', () => { wishPlaque.classList.add('hidden'); cinemaCaptionWrap.classList.remove('tucked'); });
 
-    let micStream = null, micCtx = null, micRaf = null, blowFrames = 0;
     function stopMicBlow() {
       if (micRaf) cancelAnimationFrame(micRaf); micRaf = null;
       if (micStream) { micStream.getTracks().forEach((tr) => tr.stop()); micStream = null; }
@@ -694,9 +696,6 @@
     // BUILT-IN 9:16 WHATSAPP STATUS & 16:9 HD VIDEO EXPORTER
     // Prefers native MP4 (H.264/AAC) when supported, falls back to WebM!
     // =========================================================
-    let isRecording = false, isAutoExporting = false, autoCandleBlown = false;
-    let mediaRecorder = null, recChunks = [], recRaf = null, recStart = 0, recTimerInt = null;
-
     function startRecording(format = 'landscape', autoFullMovie = false) {
       if (!window.MediaRecorder) {
         showToast('Video recording is not supported in this browser.', 3000);
