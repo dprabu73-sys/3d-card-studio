@@ -1,0 +1,5 @@
+node_modules/
+renders/
+uploads_hq/
+*.mp4
+*.webm

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D Celebration Card &amp; Video Studio ✨</title>
+  <title>3D Celebration Card &amp; 4K Video Studio ✨ (EN / தமிழ்)</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#070d1c" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/studio.css" />
 </head>
 <body>
@@ -16,8 +16,8 @@
     <div class="studio-logo">
       <div class="logo-icon">👑</div>
       <div>
-        <div class="logo-title">3D Celebration Card &amp; Video Studio</div>
-        <div class="logo-sub">Dynamic 3D Web Links • Offline HTML • 9:16 WhatsApp Status Videos</div>
+        <div class="logo-title">3D Celebration Card &amp; 4K Video Studio</div>
+        <div class="logo-sub">8 Bespoke 3D Worlds • தமிழ் &amp; EN • Live RSVP/Likes • 4K/8K Original-Photo MP4</div>
       </div>
     </div>
 
@@ -25,12 +25,12 @@
       <div class="seg-group" role="group" aria-label="Preview stage">
         <button class="seg-btn active" id="view-cover" type="button">📖 Cover</button>
         <button class="seg-btn" id="view-stage" type="button">✨ 3D Stage</button>
-        <button class="seg-btn" id="view-cake" type="button">🎂 Cake</button>
+        <button class="seg-btn" id="view-cake" type="button">🎉 Finale</button>
       </div>
 
       <div class="seg-group" role="group" aria-label="Aspect ratio">
         <button class="seg-btn active" id="aspect-desktop" type="button">🖥️ 16:9</button>
-        <button class="seg-btn" id="aspect-portrait" type="button">📱 9:16 Status</button>
+        <button class="seg-btn" id="aspect-portrait" type="button">📱 9:16</button>
       </div>
 
       <button class="hdr-btn" id="btn-load-demo" type="button">🎂 Demo</button>
@@ -45,40 +45,49 @@
     <!-- LEFT DYNAMIC EDITOR PANEL -->
     <aside class="editor-sidebar">
       <nav class="editor-tabs" role="tablist">
-        <button class="tab-btn active" data-tab="basics" type="button"><span class="t-ico">🎨</span>Basics</button>
+        <button class="tab-btn active" data-tab="basics" type="button"><span class="t-ico">🎨</span>Function</button>
         <button class="tab-btn" data-tab="media" type="button"><span class="t-ico">📸</span>Media</button>
-        <button class="tab-btn" data-tab="story" type="button"><span class="t-ico">📖</span>Story</button>
-        <button class="tab-btn" data-tab="effects" type="button"><span class="t-ico">⚙️</span>3D FX</button>
-        <button class="tab-btn" data-tab="publish" type="button"><span class="t-ico">🚀</span>Export</button>
+        <button class="tab-btn" data-tab="story" type="button"><span class="t-ico">💌</span>Invite</button>
+        <button class="tab-btn" data-tab="effects" type="button"><span class="t-ico">🧊</span>3D Mix</button>
+        <button class="tab-btn" data-tab="publish" type="button"><span class="t-ico">🚀</span>4K/Web</button>
       </nav>
 
       <div class="editor-scroll">
-        <!-- TAB 1: BASICS & THEME -->
+        <!-- TAB 1: FUNCTION PACK, LANGUAGE & BASICS -->
         <section class="tab-pane" id="pane-basics">
           <div class="section-card">
-            <div class="section-title">1. Occasion Theme Preset</div>
+            <div class="section-title">1. Language / மொழி</div>
+            <div class="seg-group" style="width:100%; display:grid; grid-template-columns:repeat(3,1fr);">
+              <button class="seg-btn active" data-lang="en" type="button">🇬🇧 English</button>
+              <button class="seg-btn" data-lang="ta" type="button">🇮🇳 தமிழ்</button>
+              <button class="seg-btn" data-lang="bilingual" type="button">✨ தமிழ் + EN</button>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title">2. Choose Function / விழா வகை (8 3D Worlds)</div>
             <div class="theme-grid" id="theme-grid"></div>
           </div>
 
           <div class="section-card">
-            <div class="section-title">2. Dynamic Card Identity</div>
+            <div class="section-title">3. Dynamic Card Identity</div>
             <div class="field">
-              <label for="f-name">Recipient Name</label>
-              <input type="text" id="f-name" maxlength="44" placeholder="e.g., Nithik Prabu, Aarav & Meera" />
+              <label for="f-name">Recipient / Couple / Event Name</label>
+              <input type="text" id="f-name" maxlength="54" placeholder="e.g., Nithik Prabu or நித்திக் பிரபு" />
             </div>
             <div class="field-row">
               <div class="field">
-                <label for="f-greeting">Greeting Script</label>
-                <input type="text" id="f-greeting" maxlength="36" placeholder="Happy 2nd Birthday" />
+                <label for="f-greeting">Greeting Headline</label>
+                <input type="text" id="f-greeting" maxlength="46" />
               </div>
               <div class="field">
-                <label for="f-number">3D Marquee &amp; Candle</label>
-                <input type="text" id="f-number" maxlength="2" placeholder="2" />
+                <label for="f-number">3D Marquee Symbol</label>
+                <input type="text" id="f-number" maxlength="2" />
                 <div class="symbol-chips">
                   <button class="sym-chip" data-sym="1" type="button">1</button>
                   <button class="sym-chip" data-sym="2" type="button">2</button>
-                  <button class="sym-chip" data-sym="5" type="button">5</button>
                   <button class="sym-chip" data-sym="25" type="button">25</button>
+                  <button class="sym-chip" data-sym="50" type="button">50</button>
                   <button class="sym-chip" data-sym="♥" type="button">♥</button>
                   <button class="sym-chip" data-sym="★" type="button">★</button>
                 </div>
@@ -86,52 +95,60 @@
             </div>
             <div class="field">
               <label for="f-eyebrow">Top Eyebrow Text</label>
-              <input type="text" id="f-eyebrow" maxlength="54" />
+              <input type="text" id="f-eyebrow" maxlength="64" />
             </div>
             <div class="field">
               <label for="f-subtitle">Cover Subtitle</label>
-              <input type="text" id="f-subtitle" maxlength="68" />
+              <input type="text" id="f-subtitle" maxlength="84" />
             </div>
             <div class="field">
-              <label for="f-date">Date / Milestone Tag (Inside Cover)</label>
-              <input type="text" id="f-date" maxlength="40" />
+              <label for="f-date">Date / Milestone Badge (Inside Cover)</label>
+              <input type="text" id="f-date" maxlength="48" />
             </div>
           </div>
 
           <div class="section-card">
-            <div class="section-title">3. Soundtrack &amp; Movie Pace</div>
+            <div class="section-title">4. Music Soundtrack &amp; Custom MP3</div>
             <div class="field-row">
               <div class="field">
-                <label for="f-soundtrack">Music Arrangement</label>
+                <label for="f-soundtrack">Built-in Arrangement</label>
                 <select id="f-soundtrack">
                   <option value="happy-birthday">🎂 Happy Birthday Celesta</option>
+                  <option value="wedding-bells">💍 Auspicious Mohanam Bells</option>
                   <option value="dreamy-waltz">✨ Dreamy Starlight Waltz</option>
-                  <option value="celebration-chimes">🎆 Royal Celebration Chimes</option>
+                  <option value="celebration-chimes">🎆 Festive Celebration Chimes</option>
+                  <option value="serene-piano">🕊️ Serene Blessing Piano</option>
+                  <option value="custom">🎵 Custom Uploaded MP3</option>
                   <option value="silent">🔇 Silent (SFX Only)</option>
                 </select>
               </div>
               <div class="field">
                 <label for="f-duration">Movie Duration</label>
                 <select id="f-duration">
-                  <option value="45">⚡ Fast (45s • WhatsApp)</option>
+                  <option value="45">⚡ Fast (45s)</option>
                   <option value="75">🎬 Standard (75s)</option>
                   <option value="100">🌟 Relaxed (100s)</option>
                 </select>
               </div>
             </div>
+            <label class="upload-box" style="padding:9px;">
+              <strong id="lbl-audio-upload">🎵 Upload Your Own Song (.mp3 / .wav)</strong>
+              <span>Optional: Tamil song, Nadaswaram, or favorite track</span>
+              <input type="file" id="input-custom-audio" accept="audio/*" class="hidden" />
+            </label>
           </div>
         </section>
 
-        <!-- TAB 2: MEDIA (HERO + PHOTOS + VIDEOS) -->
+        <!-- TAB 2: MEDIA (HERO + ORIGINAL PHOTOS + VIDEOS) -->
         <section class="tab-pane hidden" id="pane-media">
           <div class="section-card">
             <div class="section-title">Hero Centerpiece Portrait</div>
             <div class="hero-preview-row">
               <img id="hero-thumb-img" class="hero-thumb" alt="Hero preview" />
-              <div style="flex:1; display:flex; flex-direction:column; gap:7px;">
+              <div style="flex:1;">
                 <label class="upload-box" style="padding:10px;">
                   <strong>📷 Choose Hero Photo</strong>
-                  <span>Used on 3D Cover, Center Stage &amp; WhatsApp Preview</span>
+                  <span>Used on 3D Cover, Stage, WhatsApp Preview &amp; 4K Intro</span>
                   <input type="file" id="input-hero-photo" accept="image/*" class="hidden" />
                 </label>
               </div>
@@ -140,60 +157,129 @@
 
           <div class="section-card">
             <div class="section-title">
-              <span>3D Memory Gallery Photos (<span id="photo-count-lbl">0</span>)</span>
+              <span>Original Gallery Photos (<span id="photo-count-lbl">0</span>)</span>
               <button class="ch-jump-link" id="btn-clear-photos" type="button">Clear All</button>
             </div>
             <label class="upload-box">
-              <strong>➕ Upload Multiple Photos (Chapters 2, 3 &amp; 4)</strong>
-              <span>Auto-resized &amp; EXIF-corrected for blazing-fast 3D &amp; mobile loading</span>
+              <strong>➕ Upload Photos (Full Original Quality Preserved for 4K!)</strong>
+              <span>Web card stays light &amp; fast • Local 4K/8K render uses untouched originals</span>
               <input type="file" id="input-gallery-photos" accept="image/*" multiple class="hidden" />
             </label>
             <div class="photo-list" id="studio-photo-list"></div>
           </div>
 
           <div class="section-card">
-            <div class="section-title">Optional Video Clips (<span id="video-count-lbl">0</span> / 2)</div>
+            <div class="section-title">Video Clips (<span id="video-count-lbl">0</span> / 2)</div>
             <label class="upload-box" style="padding:11px;">
               <strong>🎬 Add Short Video Clip (.mp4, max 8 MB)</strong>
-              <span>Plays inside the 3D Cinema Medallion in Chapter 3</span>
+              <span>Plays inside Chapter 3 Cinema Medallion &amp; 4K Master Video</span>
               <input type="file" id="input-video-clip" accept="video/mp4,video/webm" class="hidden" />
             </label>
             <div class="photo-list" id="studio-video-list"></div>
           </div>
         </section>
 
-        <!-- TAB 3: STORY, CHAPTERS & WISHES -->
+        <!-- TAB 3: INVITATION MODE (COUNTDOWN/MAPS/RSVP) + STORY & WISHES -->
         <section class="tab-pane hidden" id="pane-story">
           <div class="section-card">
-            <div class="section-title">Heartfelt Wish Letter &amp; Dedication</div>
+            <div class="section-title">📍 Invitation Mode (Countdown, Maps &amp; RSVP)</div>
+            <label class="toggle-row">
+              <span>Enable Invitation Card Mode (அழைப்பிதழ் முறை)</span>
+              <input type="checkbox" id="t-invitation" />
+            </label>
+            <div id="invite-fields" style="display:flex; flex-direction:column; gap:9px;">
+              <div class="field">
+                <label for="f-event-date">Event Date &amp; Time (Live Countdown)</label>
+                <input type="datetime-local" id="f-event-date" style="width:100%; padding:9px; border-radius:9px; border:1px solid rgba(245,195,75,0.26); background:#070f21; color:#fff; font-family:inherit;" />
+              </div>
+              <div class="field">
+                <label for="f-venue-name">Venue / Hall Name</label>
+                <input type="text" id="f-venue-name" maxlength="80" />
+              </div>
+              <div class="field">
+                <label for="f-venue-addr">Full Address</label>
+                <input type="text" id="f-venue-addr" maxlength="140" />
+              </div>
+              <div class="field">
+                <label for="f-venue-sched">Schedule (e.g., Reception / Muhurtham)</label>
+                <input type="text" id="f-venue-sched" maxlength="120" />
+              </div>
+              <div class="field">
+                <label for="f-maps-url">Google Maps Direction Link</label>
+                <input type="text" id="f-maps-url" maxlength="220" placeholder="https://maps.google.com/?q=..." />
+              </div>
+              <label class="toggle-row">
+                <span>✅ Collect Live RSVP Attendance &amp; Guest Count</span>
+                <input type="checkbox" id="t-rsvp" />
+              </label>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title">💌 Heartfelt Wish Letter &amp; Dedication</div>
             <div class="field">
               <label for="f-inside-quote">Inside Left Cover Quote</label>
               <textarea id="f-inside-quote" rows="2" maxlength="180"></textarea>
             </div>
             <div class="field">
-              <label for="f-wish-title">Wish Card Greeting</label>
-              <input type="text" id="f-wish-title" maxlength="60" />
+              <label for="f-wish-title">Wish Letter Greeting</label>
+              <input type="text" id="f-wish-title" maxlength="70" />
             </div>
             <div class="field">
-              <label for="f-wish-body">Main Celebration Blessing</label>
-              <textarea id="f-wish-body" rows="4" maxlength="380"></textarea>
+              <label for="f-wish-body">Main Blessing / Invitation Message</label>
+              <textarea id="f-wish-body" rows="4" maxlength="420"></textarea>
             </div>
             <div class="field">
               <label for="f-wish-sign">Signed By / From</label>
-              <input type="text" id="f-wish-sign" maxlength="70" />
+              <input type="text" id="f-wish-sign" maxlength="80" />
             </div>
           </div>
 
           <div class="section-card">
-            <div class="section-title">All 5 Interactive Chapters</div>
+            <div class="section-title">📖 All 5 Chapters</div>
             <div id="chapters-editor-container" style="display:flex; flex-direction:column; gap:10px;"></div>
           </div>
         </section>
 
-        <!-- TAB 4: 3D FX & COLORS -->
+        <!-- TAB 4: MIX & MATCH 3D SCENE BUILDER + COLORS -->
         <section class="tab-pane hidden" id="pane-effects">
           <div class="section-card">
-            <div class="section-title">Dynamic Palette Override</div>
+            <div class="section-title">🧊 Mix &amp; Match Custom 3D World</div>
+            <div class="field">
+              <label for="s3-stage">3D Stage Architecture</label>
+              <select id="s3-stage">
+                <option value="fairy-arch">✨ Illuminated Fairy-Light Archway</option>
+                <option value="floral-mandap">🌺 Royal Floral Mandap + Temple Bells (மண்டபம்)</option>
+                <option value="cathedral-gold">⛪ Grand Golden Cathedral Sanctuary</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="s3-centerpiece">3D Centerpiece &amp; Interactive Ritual</label>
+              <select id="s3-centerpiece">
+                <option value="cake">🎂 2-Tier Cake + Blow-Out Candle</option>
+                <option value="mandap">💍 Wedding Velvet Cushion + Rings + Petals</option>
+                <option value="rings">💎 Engagement/Anniversary Diamond Rings + Lanterns</option>
+                <option value="cradle">🧸 Golden Crescent Moon Cloud Cradle</option>
+                <option value="home">🏡 Illuminated Dream Home + Brass Kuthuvilakku</option>
+                <option value="diyas">🪔 Brass Kuthuvilakku + 10 Clay Diyas + Kolam</option>
+                <option value="tree">🎄 4-Tier Illuminated Christmas Tree + Star</option>
+                <option value="ribbon">✂️ Red Velvet Grand Opening Ribbon Cut + Trophy</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="s3-particles">3D Floating Atmosphere</label>
+              <select id="s3-particles">
+                <option value="balloons">🎈 Glossy Poppable 3D Balloons</option>
+                <option value="petals">🌸 Drifting Rose &amp; Marigold Petals</option>
+                <option value="lanterns">🏮 Rising Glowing Sky Lanterns</option>
+                <option value="snow">❄️ Gentle 3D Winter Snowfall</option>
+                <option value="stars">✨ Pure Golden Starlight Fireflies</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title">🎨 Dynamic Color Palette</div>
             <div class="color-grid">
               <label class="color-item"><span>Sky Deep</span><input type="color" id="c-bgDeep" /></label>
               <label class="color-item"><span>Card Mid</span><input type="color" id="c-bgMid" /></label>
@@ -203,11 +289,9 @@
           </div>
 
           <div class="section-card">
-            <div class="section-title">Interactive 3D Scene Modules</div>
+            <div class="section-title">⚙️ Scene Toggles</div>
             <div class="toggle-list">
               <label class="toggle-row"><span>📖 3D Gold-Foil Folding Card Cover</span><input type="checkbox" id="t-cover" /></label>
-              <label class="toggle-row"><span>🎂 3D 2-Tier Cake &amp; Blow-Out Candle</span><input type="checkbox" id="t-cake" /></label>
-              <label class="toggle-row"><span>🎈 Floating Poppable 3D Balloons</span><input type="checkbox" id="t-balloons" /></label>
               <label class="toggle-row"><span>👑 Rotating 3D Golden Royal Crown</span><input type="checkbox" id="t-crown" /></label>
               <label class="toggle-row"><span>🌿 Enchanted Swaying Foliage</span><input type="checkbox" id="t-foliage" /></label>
               <label class="toggle-row"><span>❤️ Live Likes, Views &amp; Wishes Wall</span><input type="checkbox" id="t-likes" /></label>
@@ -215,20 +299,54 @@
           </div>
         </section>
 
-        <!-- TAB 5: PUBLISH & EXPORT -->
+        <!-- TAB 5: PUBLISH LIVE LINK, OFFLINE HTML & 4K/8K MASTER VIDEO -->
         <section class="tab-pane hidden" id="pane-publish">
-          <!-- 1. LIVE DYNAMIC WEB LINK -->
+          <!-- 1. TRUE 4K / 8K ORIGINAL-PHOTO MASTER MP4 RENDERER (LOCAL FFMPEG) -->
+          <div class="section-card" style="border-color:rgba(245,195,75,0.48);">
+            <div class="section-title">
+              <span>1. True 4K / 8K Original-Photo Master MP4</span>
+              <span id="local-engine-badge" style="font-size:10px; padding:2px 7px; border-radius:99px; background:rgba(255,255,255,0.08); color:var(--st-muted);">Checking…</span>
+            </div>
+            <p style="font-size:11.5px; color:var(--st-muted); line-height:1.5;">
+              Uses local <strong>FFmpeg Master Engine</strong> with <strong>100% untouched full-resolution original photos</strong> (zero cropping, Lanczos scaling, smooth Ken Burns motion, blurred edge ambience, custom Tamil/English 4K title plates + real video clips!).
+            </p>
+            <div class="field-row">
+              <div class="field">
+                <label for="render-preset">Master Resolution</label>
+                <select id="render-preset">
+                  <option value="4k">🎬 4K UHD (3840×2160 • TV Master)</option>
+                  <option value="whatsapp">📱 WhatsApp HD (1080×1920 • 9:16)</option>
+                  <option value="1080p">🖥️ Full HD (1920×1080 • Fast)</option>
+                  <option value="8k">💎 8K UHD (7680×4320 • HEVC Archive)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="render-sec">Seconds / Photo</label>
+                <select id="render-sec">
+                  <option value="3.5">⚡ 3.5s (Snappy)</option>
+                  <option value="4.5" selected>🎬 4.5s (Cinematic)</option>
+                  <option value="6.0">🌟 6.0s (Relaxed)</option>
+                </select>
+              </div>
+            </div>
+            <button class="action-big-btn primary" id="btn-render-master" type="button">
+              🎬 Render True 4K / 8K Original-Photo MP4
+            </button>
+            <div id="master-render-status" class="publish-result hidden" style="margin-top:4px;"></div>
+          </div>
+
+          <!-- 2. LIVE DYNAMIC WEB LINK + RSVP + LIKES -->
           <div class="section-card">
-            <div class="section-title">1. Publish Live Dynamic Link (WhatsApp Ready)</div>
+            <div class="section-title">2. Publish Live Dynamic Link (WhatsApp Status)</div>
             <div class="field">
-              <label for="f-slug">Custom Card Slug (URL Ending)</label>
+              <label for="f-slug">Custom URL Slug</label>
               <input type="text" id="f-slug" maxlength="44" placeholder="e.g., nithik-2nd-birthday" />
             </div>
-            <button class="action-big-btn primary" id="btn-publish-cloud" type="button">
-              🌐 Publish Live 3D Link + Likes Tracker
+            <button class="action-big-btn" id="btn-publish-cloud" type="button" style="border-color:var(--st-gold); color:var(--st-gold-bright);">
+              🌐 Publish Live 3D Link + Likes &amp; RSVP Tracker
             </button>
             <div id="publish-result" class="publish-result hidden">
-              <div style="font-size:12px; font-weight:700; color:#8ef5be;">✅ Card Published Live! Ready for WhatsApp Status:</div>
+              <div style="font-size:12px; font-weight:700; color:#8ef5be;">✅ Published Live!</div>
               <div class="field">
                 <label>Shareable 3D Card Link (with Custom WhatsApp Preview)</label>
                 <div class="pub-link-row">
@@ -237,47 +355,33 @@
                 </div>
               </div>
               <div class="field">
-                <label>Live Likes ❤️, Views 👀 &amp; Wishes Tracker Link</label>
+                <label>Live Likes ❤️, Views 👀, Wishes 💌 &amp; RSVP ✅ Tracker</label>
                 <div class="pub-link-row">
                   <input type="text" id="out-stats-url" readonly />
                   <button class="pub-copy-btn" id="btn-copy-stats-url" type="button">Copy</button>
                 </div>
               </div>
-              <button class="action-big-btn" id="btn-copy-whatsapp" type="button">📋 Copy Ready-to-Paste WhatsApp Status Text</button>
+              <button class="action-big-btn" id="btn-copy-whatsapp" type="button">📋 Copy WhatsApp Status Text</button>
             </div>
           </div>
 
-          <!-- 2. STANDALONE OFFLINE HTML -->
+          <!-- 3. STANDALONE OFFLINE HTML + QUICK BROWSER 3D RECORD -->
           <div class="section-card">
-            <div class="section-title">2. Standalone Offline HTML Card</div>
-            <p style="font-size:12px; color:var(--st-muted); line-height:1.5;">
-              Compiles Three.js, your theme, soundtrack, 3D cake/balloons, and all photos into <strong>one single portable .html file</strong> that works offline forever on any PC or phone.
-            </p>
+            <div class="section-title">3. Offline HTML &amp; Quick 3D Fly-Through Video</div>
             <button class="action-big-btn" id="btn-export-html" type="button">
               📦 Download Single-File Offline Card (.html)
             </button>
-          </div>
-
-          <!-- 3. VIDEO EXPORT (9:16 & 16:9) -->
-          <div class="section-card">
-            <div class="section-title">3. Export 3D Celebration Video (With Music)</div>
-            <p style="font-size:12px; color:var(--st-muted); line-height:1.5;">
-              Automatically plays through all 5 chapters, blows out the candle with 3D fireworks, and saves an <strong>.mp4</strong> (Chrome/Edge) or <strong>.webm</strong> video ready for WhatsApp Status or Reels!
-            </p>
-            <button class="action-big-btn" id="btn-export-video-portrait" type="button">
-              📱 Export 9:16 Vertical Video (WhatsApp Status / Reels)
-            </button>
-            <button class="action-big-btn" id="btn-export-video-landscape" type="button">
-              🖥️ Export 16:9 Landscape HD Video
-            </button>
-
+            <div class="field-row">
+              <button class="action-big-btn" id="btn-export-video-portrait" type="button">📱 9:16 3D Capture</button>
+              <button class="action-big-btn" id="btn-export-video-landscape" type="button">🖥️ 16:9 3D Capture</button>
+            </div>
             <div id="export-progress" class="export-progress hidden">
               <div style="display:flex; justify-content:space-between; font-weight:700;">
                 <span id="export-status-text">🎥 Recording 3D Movie…</span>
                 <span id="export-pct-text">0%</span>
               </div>
               <div class="prog-bar"><div class="prog-fill" id="export-prog-fill"></div></div>
-              <button class="action-big-btn" id="btn-stop-export" type="button">⏹ Stop Early &amp; Save Video</button>
+              <button class="action-big-btn" id="btn-stop-export" type="button">⏹ Stop &amp; Save</button>
             </div>
           </div>
         </section>
@@ -287,7 +391,7 @@
     <!-- RIGHT LIVE INTERACTIVE 3D PREVIEW -->
     <section class="preview-workspace" aria-label="Live Interactive 3D Preview">
       <div class="preview-device-shell" id="preview-shell">
-        <iframe id="preview-frame" src="viewer.html?studio=1" title="Live 3D Birthday Card Preview" allow="microphone"></iframe>
+        <iframe id="preview-frame" src="viewer.html?studio=1" title="Live 3D Preview" allow="microphone"></iframe>
       </div>
     </section>
   </main>

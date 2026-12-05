@@ -6,7 +6,7 @@
   <title>Interactive 3D Celebration Card ✨</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;700;800&family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Noto+Serif+Tamil:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/viewer.css" />
 </head>
 <body>
@@ -65,10 +65,13 @@
                 <p class="cover-sub" id="cover-subtitle">Enchanted Celebration</p>
               </div>
 
+              <!-- Live Invitation Countdown Strip (auto-shown when Invitation Mode ON!) -->
+              <div id="cover-countdown" class="cover-countdown hidden"></div>
+
               <button class="wax-seal-btn" id="btn-open-movie" type="button">
                 <span class="seal-glow"></span>
                 <span>✨</span>
-                <span>Open 3D Card &amp; Play Movie</span>
+                <span id="lbl-open-movie">Open 3D Card &amp; Play Movie</span>
               </button>
             </div>
           </div>
@@ -93,14 +96,17 @@
         <span class="like-text">Like &amp; Bless</span>
         <span class="count-chip" data-like-count>0</span>
       </button>
-      <button class="glass-pill" id="btn-open-explore" type="button"><span>🧭</span> Explore 3D</button>
-      <button class="glass-pill" id="btn-cover-guestbook" type="button"><span>💌</span> Wishes <span class="count-chip" data-wish-count>0</span></button>
-      <button class="glass-pill hidden" id="btn-cover-videos" type="button"><span>🎬</span> Videos</button>
+      <button class="glass-pill rsvp-pill hidden" id="btn-cover-rsvp" type="button">
+        <span>📍</span> <span id="lbl-cover-rsvp">Venue &amp; RSVP</span>
+      </button>
+      <button class="glass-pill" id="btn-open-explore" type="button"><span>🧭</span> <span id="lbl-explore-3d">Explore 3D</span></button>
+      <button class="glass-pill" id="btn-cover-guestbook" type="button"><span>💌</span> <span id="lbl-cover-wishes">Wishes</span> <span class="count-chip" data-wish-count>0</span></button>
+      <button class="glass-pill hidden" id="btn-cover-videos" type="button"><span>🎬</span> <span id="lbl-cover-videos">Videos</span></button>
     </div>
 
     <div class="cover-tip" id="cover-live-tip">
-      <span class="live-views-pill">👀 <strong data-view-count>0</strong> views</span>
-      <span>• Tilt card to admire foil • Tap ❤️ to send blessings!</span>
+      <span class="live-views-pill">👀 <strong data-view-count>0</strong> <span id="lbl-views">views</span></span>
+      <span>• Tilt card • Tap ❤️ to bless!</span>
     </div>
   </section>
 
@@ -120,14 +126,17 @@
           <span class="heart-ico">🤍</span>
           <span class="always-num" data-like-count>0</span>
         </button>
+        <button class="tool-btn rsvp-pill hidden" id="btn-hud-rsvp" title="Venue, Maps & RSVP" type="button">
+          <span>📍</span><span class="label" id="lbl-hud-rsvp">Venue &amp; RSVP</span>
+        </button>
         <button class="tool-btn" id="btn-guestbook" title="Live Likes, Views & Wishes Wall" type="button">
-          <span>💌</span><span class="label">Wishes</span><span class="mini-badge" data-wish-count>0</span>
+          <span>💌</span><span class="label" id="lbl-hud-wishes">Wishes</span><span class="mini-badge" data-wish-count>0</span>
         </button>
         <button class="tool-btn" id="btn-music" title="Toggle Music" type="button">
-          <span class="icon">🎵</span><span class="label">Music</span>
+          <span class="icon">🎵</span><span class="label" id="lbl-music">Music</span>
         </button>
         <button class="tool-btn" id="btn-fireworks" title="Launch 3D Fireworks" type="button">
-          <span>🎇</span><span class="label">Fireworks</span>
+          <span>🎇</span><span class="label" id="lbl-fireworks">Fireworks</span>
         </button>
         <button class="tool-btn hidden" id="btn-videos" title="Watch Video Clips" type="button">
           <span>🎬</span><span class="label">Videos</span>
@@ -141,35 +150,35 @@
 
     <div id="recording-banner" class="recording-banner hidden" role="status">
       <span class="rec-pulse"></span>
-      <span>Recording Video (<span id="rec-timer">0:00</span>)</span>
+      <span>Recording (<span id="rec-timer">0:00</span>)</span>
       <button id="btn-stop-record-inline" type="button">Stop &amp; Save</button>
     </div>
 
     <aside id="wish-plaque" class="wish-plaque hidden" aria-live="polite">
       <button class="plaque-close" id="btn-close-plaque" type="button" aria-label="Close">✕</button>
-      <div class="plaque-badge" id="plaque-badge">✨ WISH MADE ✨</div>
+      <div class="plaque-badge" id="plaque-badge">✨ CELEBRATION ✨</div>
       <h2 class="plaque-title" id="plaque-title">Dear Friend,</h2>
       <p class="plaque-body" id="plaque-body"></p>
       <div class="plaque-sign" id="plaque-sign"></div>
       <div class="plaque-live-row" id="plaque-live-row">
-        <span>❤️ <strong data-like-count>0</strong> Likes</span><span>•</span>
-        <span>👀 <strong data-view-count>0</strong> Views</span><span>•</span>
-        <span>💌 <strong data-wish-count>0</strong> Wishes</span>
+        <span>❤️ <strong data-like-count>0</strong></span><span>•</span>
+        <span>👀 <strong data-view-count>0</strong></span><span>•</span>
+        <span>💌 <strong data-wish-count>0</strong></span>
       </div>
       <div class="plaque-actions">
         <button class="gold-mini-btn" id="btn-plaque-like" type="button">❤️ Send Like</button>
         <button class="glass-mini-btn" id="btn-plaque-fireworks" type="button">🎇 Fireworks</button>
-        <button class="glass-mini-btn" id="btn-plaque-relight" type="button">🔥 Relight</button>
+        <button class="glass-mini-btn" id="btn-plaque-relight" type="button">🔄 Replay</button>
       </div>
     </aside>
 
     <div class="cinema-caption-wrap" id="cinema-caption-wrap">
       <div id="cake-controls" class="cake-controls hidden">
         <button class="blow-candle-btn" id="btn-blow-candle" type="button">
-          <span>🌬️</span> <span id="blow-btn-label">Blow Out the Candle &amp; Make a Wish!</span>
+          <span id="ritual-icon">✨</span> <span id="blow-btn-label">Celebrate!</span>
         </button>
         <button class="mic-blow-btn" id="btn-mic-blow" type="button"><span>🎤</span> Blow via Mic</button>
-        <button class="relight-btn hidden" id="btn-relight-candle" type="button"><span>🔥</span> Relight Candle</button>
+        <button class="relight-btn hidden" id="btn-relight-candle" type="button"><span>🔄</span> <span id="lbl-reset-ritual">Replay</span></button>
       </div>
       <div class="action-hint" id="action-hint"></div>
       <div class="story-caption" id="story-caption">
@@ -187,7 +196,7 @@
           <button class="ch-pill" data-chapter="1" type="button"><span class="ch-num">2</span> <span class="ch-lbl">Memories</span></button>
           <button class="ch-pill" data-chapter="2" type="button"><span class="ch-num">3</span> <span class="ch-lbl">Family</span></button>
           <button class="ch-pill" data-chapter="3" type="button"><span class="ch-num">4</span> <span class="ch-lbl">Highlights</span></button>
-          <button class="ch-pill" data-chapter="4" type="button"><span class="ch-num">5</span> <span class="ch-lbl">Wish 🎂</span></button>
+          <button class="ch-pill" data-chapter="4" type="button"><span class="ch-num">5</span> <span class="ch-lbl">Celebrate</span></button>
         </div>
         <div class="scrubber-row">
           <span class="time-code" id="time-current">0:00</span>
@@ -197,6 +206,41 @@
       </div>
       <button class="reset-view-btn" id="btn-reset-camera" type="button" title="Recenter Camera">🎯</button>
     </footer>
+  </div>
+
+  <!-- INVITATION VENUE, MAPS & LIVE RSVP MODAL -->
+  <div id="rsvp-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card guestbook-modal-card">
+      <button class="modal-close" id="btn-close-rsvp" type="button">✕</button>
+      <div class="modal-kicker">✦ EVENT DETAILS &amp; RSVP ✦</div>
+      <h3 id="rsvp-modal-title">Venue &amp; Schedule</h3>
+      <div id="rsvp-countdown-box" class="rsvp-countdown-grid"></div>
+      <div class="venue-box">
+        <div class="venue-name" id="venue-name-lbl"></div>
+        <div class="venue-addr" id="venue-addr-lbl"></div>
+        <div class="venue-sched" id="venue-sched-lbl"></div>
+        <a id="btn-open-maps" class="gold-mini-btn maps-link-btn" target="_blank" rel="noopener">📍 View Venue on Google Maps</a>
+      </div>
+      <form id="rsvp-form" class="guestbook-form">
+        <div class="gb-form-title" id="lbl-rsvp-form-title">✅ Confirm Attendance (RSVP)</div>
+        <input type="text" id="rsvp-name" maxlength="42" placeholder="Your Name / உங்கள் பெயர்" required />
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <select id="rsvp-status" style="padding:9px; border-radius:10px; border:1px solid var(--glass-border); background:rgba(8,18,42,0.88); color:#fff; font-size:13px;">
+            <option value="attending">✅ Attending / வருகிறேன்</option>
+            <option value="maybe">🤔 Maybe / முயற்சிக்கிறேன்</option>
+          </select>
+          <select id="rsvp-guests" style="padding:9px; border-radius:10px; border:1px solid var(--glass-border); background:rgba(8,18,42,0.88); color:#fff; font-size:13px;">
+            <option value="1">1 Guest</option><option value="2" selected>2 Guests</option>
+            <option value="3">3 Guests</option><option value="4">4 Guests</option>
+            <option value="5">5+ Guests</option>
+          </select>
+        </div>
+        <button type="submit" class="gold-mini-btn" id="btn-rsvp-submit">✅ Confirm RSVP</button>
+      </form>
+      <div class="plaque-live-row" style="margin-bottom:0;">
+        <span>✅ <strong data-rsvp-count>0</strong> Confirmed Guests</span>
+      </div>
+    </div>
   </div>
 
   <!-- PHOTO LIGHTBOX -->
@@ -242,12 +286,12 @@
         <button class="blow-candle-btn compact-like-cta" id="btn-modal-like" type="button">
           <span class="heart-ico">🤍</span><span class="like-text">Tap to Like &amp; Bless!</span>
         </button>
-        <button class="glass-mini-btn" id="btn-refresh-stats" type="button">🔄 Refresh</button>
+        <button class="glass-mini-btn" id="btn-refresh-stats" type="button">🔄</button>
       </div>
       <form id="guestbook-form" class="guestbook-form">
-        <div class="gb-form-title">✍️ Leave a Blessing</div>
-        <input type="text" id="gb-name" maxlength="42" placeholder="Your Name" required />
-        <textarea id="gb-message" rows="2" maxlength="240" placeholder="Write a sweet wish..." required></textarea>
+        <div class="gb-form-title" id="lbl-leave-wish">✍️ Leave a Blessing</div>
+        <input type="text" id="gb-name" maxlength="42" placeholder="Your Name / உங்கள் பெயர்" required />
+        <textarea id="gb-message" rows="2" maxlength="240" placeholder="Write a sweet wish / உங்கள் வாழ்த்து..." required></textarea>
         <button type="submit" class="gold-mini-btn" id="btn-gb-submit">Send Wish &amp; ❤️ Like</button>
       </form>
       <div class="gb-wall-header">Recent Wishes</div>
